@@ -19,7 +19,7 @@ version = "1.7.0-beta-1"
 tasks.withType(Javadoc) {
     options {
         title = "Autopilot API"
-        links "https://docs.oracle.com/en/java/javase/25/docs/api/", 'https://github.wpilib.org/allwpilib/docs/release/java/'
+        links "https://docs.oracle.com/en/java/javase/25/docs/api/", 'https://github.wpilib.org/allwpilib/docs/2027/java/'
     }
 }
 
