@@ -3,70 +3,21 @@ name: CI
 on: [push, pull_request]
 
 jobs:
-  build-docker:
+  build:
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - container: wpilib/roborio-cross-ubuntu:2025-22.04
-            artifact-name: Athena
-            build-options: "-Ponlylinuxathena"
-          - container: wpilib/raspbian-cross-ubuntu:bookworm-22.04
-            artifact-name: Arm32
-            build-options: "-Ponlylinuxarm32"
-          - container: wpilib/aarch64-cross-ubuntu:bookworm-22.04
-            artifact-name: Arm64
-            build-options: "-Ponlylinuxarm64"
-          - container: wpilib/ubuntu-base:22.04
-            artifact-name: Linux
-            build-options: ""
-    name: "Build - ${{ matrix.artifact-name }}"
-    runs-on: ubuntu-22.04
-    container: ${{ matrix.container }}
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          submodules: true
-          fetch-depth: 0
-      - name: Fetch all history and metadata
-        run: |
-          git config --global --add safe.directory /__w/${{ github.event.repository.name }}/${{ github.event.repository.name }}
-      - name: Build with Gradle
-        run: ./gradlew build ${{ matrix.build-options }}
-      - uses: actions/upload-artifact@v4
-        with:
-          name: ${{ matrix.artifact-name }}
-          path: build/allOutputs
-
-  build-host:
-    env: 
-      MACOSX_DEPLOYMENT_TARGET: 13.3
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - os: windows-2022
-            artifact-name: Win64
-            architecture: x64
-          - os: macos-14
-            artifact-name: macOS
-            architecture: aarch64
-    name: "Build - ${{ matrix.artifact-name }}"
+        os: [ubuntu-latest, windows-2022, macos-14]
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
-        with:
-          submodules: true
-      - name: Fetch all history and metadata
-        run: git fetch --prune --unshallow
       - uses: actions/setup-java@v4
         with:
-          distribution: 'temurin'
+          distribution: temurin
           java-version: 25
-          architecture: ${{ matrix.architecture }}
-      - name: Build with Gradle
-        run: ./gradlew build -Pbuildalldesktop
+      - name: Build and package vendordep
+        run: ./gradlew build vendordepPackage
       - uses: actions/upload-artifact@v4
         with:
-          name: ${{ matrix.artifact-name }}
-          path: build/allOutputs
+          name: vendordep-${{ matrix.os }}
+          path: lib/build/vendordep

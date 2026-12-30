@@ -14,7 +14,7 @@ plugins {
 }
 
 group = "com.github.therekrab"
-version = "1.7.0-alpha-6"
+version = "1.7.0-beta-1"
 
 tasks.withType(Javadoc) {
     options {
@@ -23,15 +23,21 @@ tasks.withType(Javadoc) {
     }
 }
 
-ext.wpilibVersion = "2027.0.0-alpha-6"
-ext.wpilibYear = "2027_alpha5"
+def wpilibVersion = "2027.1-1.0-beta"
+def wpilibYear = "2027"
 
 def wpilibHome = {
-    if (org.gradle.internal.os.OperatingSystem.current().isWindows()) {
+    def os = org.gradle.internal.os.OperatingSystem.current()
+    if (os.isWindows()) {
         def publicFolder = System.getenv('PUBLIC') ?: 'C:\\Users\\Public'
         return new File(new File(publicFolder, 'wpilib'), wpilibYear)
     }
-    return new File(new File(System.getProperty('user.home'), 'wpilib'), wpilibYear)
+    def home = new File(System.getProperty('user.home'))
+    if (os.isLinux()) {
+        def xdgDataHome = new File(System.getenv('XDG_DATA_HOME') ?: '')
+        home = xdgDataHome.isAbsolute() ? xdgDataHome : new File(home, '.local/share')
+    }
+    return new File(new File(home, 'wpilib'), wpilibYear)
 }
 
 repositories {
@@ -40,28 +46,27 @@ repositories {
     maven {
         name = "wpilibHome"
         url = new File(wpilibHome(), "maven")
+        content { includeGroupByRegex 'org\\.wpilib(\\..*)?' }
+    }
+    maven {
+        name = "wpilibRelease"
+        url = uri("https://frcmaven.wpi.edu/artifactory/api/download/release")
+        content { includeGroupByRegex 'org\\.wpilib(\\..*)?' }
     }
 }
 
 dependencies {
-    implementation "org.wpilib.cscore:cscore-java:$wpilibVersion"
-    implementation "org.wpilib.cameraserver:cameraserver-java:$wpilibVersion"
-    implementation "org.wpilib.ntcore:ntcore-java:$wpilibVersion"
-    implementation "org.wpilib.wpilibj:wpilibj-java:$wpilibVersion"
-    implementation "org.wpilib.wpiutil:wpiutil-java:$wpilibVersion"
+    api "org.wpilib.wpiutil:wpiutil-java:$wpilibVersion"
     api "org.wpilib.wpimath:wpimath-java:$wpilibVersion"
     api "org.wpilib.wpiunits:wpiunits-java:$wpilibVersion"
-    implementation "org.wpilib.hal:hal-java:$wpilibVersion"
-    implementation "org.ejml:ejml-simple:0.44.0"
-    implementation "com.fasterxml.jackson.core:jackson-annotations:2.15.2"
-    implementation "com.fasterxml.jackson.core:jackson-core:2.15.2"
-    implementation "com.fasterxml.jackson.core:jackson-databind:2.15.2"
+    implementation "io.avaje:avaje-jsonb:3.16"
+    implementation "org.ejml:ejml-java9module:0.46.0"
+    implementation "us.hebi.quickbuf:quickbuf-runtime:1.4"
 
     // Use JUnit Jupiter for testing.
     testImplementation libs.junit.jupiter
 
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
-    testRuntimeOnly 'us.hebi.quickbuf:quickbuf-runtime:1.4'
 }
 
 publishing {
@@ -94,7 +99,6 @@ java {
 tasks.named('test') {
     // Use JUnit Platform for unit tests.
     useJUnitPlatform()
-    failOnNoDiscoveredTests = false
 }
 
 tasks.register('generateVendordep', Copy) {

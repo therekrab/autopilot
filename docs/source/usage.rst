@@ -81,7 +81,7 @@ This is a class that stores information about a target. This includes:
   as the flight begins.
 
 The default constructor, ``new APTarget()`` sets the reference pose to
-``Pose2d.kZero``, sets the target velocity to 0, and leaves both entry angle
+``Pose2d.ZERO``, sets the target velocity to 0, and leaves both entry angle
 and rotation radius unset. The other constructor, ``new APTarget(Pose2d
 reference)`` does the same thing except sets the reference pose as supplied.
 

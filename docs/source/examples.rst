@@ -37,7 +37,7 @@ second option:
 .. code-block:: java
 
    APTarget target = new APTarget(targetPose)
-       .withEntryAngle(Rotation2d.kZero);
+       .withEntryAngle(Rotation2d.ZERO);
 
 This target aligns to some pose, ``targetPose``, and enters coming from the
 left (a rotation of zero is represented by an arrow pointing right - the
