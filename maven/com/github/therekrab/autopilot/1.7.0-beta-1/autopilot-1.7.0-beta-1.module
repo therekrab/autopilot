@@ -1,0 +1,167 @@
+{
+  "formatVersion": "1.1",
+  "component": {
+    "group": "com.github.therekrab",
+    "module": "autopilot",
+    "version": "1.7.0-beta-1",
+    "attributes": {
+      "org.gradle.status": "release"
+    }
+  },
+  "createdBy": {
+    "gradle": {
+      "version": "9.4.1"
+    }
+  },
+  "variants": [
+    {
+      "name": "apiElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 25,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-api"
+      },
+      "dependencies": [
+        {
+          "group": "org.wpilib.wpiutil",
+          "module": "wpiutil-java",
+          "version": {
+            "requires": "2027.1-1.0-beta"
+          }
+        },
+        {
+          "group": "org.wpilib.wpimath",
+          "module": "wpimath-java",
+          "version": {
+            "requires": "2027.1-1.0-beta"
+          }
+        },
+        {
+          "group": "org.wpilib.wpiunits",
+          "module": "wpiunits-java",
+          "version": {
+            "requires": "2027.1-1.0-beta"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "autopilot-1.7.0-beta-1.jar",
+          "url": "autopilot-1.7.0-beta-1.jar",
+          "size": 7978,
+          "sha512": "562b0ecd5d3859494de64d004e3dbe26cb7757842a4b65c8e3b957cfddbe601c6c3cda777d6a8f60cffa8297c5cd218c9734b34ab0ddfb052e0bca38217b4239",
+          "sha256": "0c0de7dbcb1603ebefba2d04e70be085e2d7e93f88f430b21a63cf238089dd73",
+          "sha1": "fa1d8e4342df53364824868afaa08ce9872e6044",
+          "md5": "42d1194ccff1ecf7f109fd3cb36b510d"
+        }
+      ]
+    },
+    {
+      "name": "runtimeElements",
+      "attributes": {
+        "org.gradle.category": "library",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.jvm.version": 25,
+        "org.gradle.libraryelements": "jar",
+        "org.gradle.usage": "java-runtime"
+      },
+      "dependencies": [
+        {
+          "group": "io.avaje",
+          "module": "avaje-jsonb",
+          "version": {
+            "requires": "3.16"
+          }
+        },
+        {
+          "group": "org.ejml",
+          "module": "ejml-java9module",
+          "version": {
+            "requires": "0.46.0"
+          }
+        },
+        {
+          "group": "us.hebi.quickbuf",
+          "module": "quickbuf-runtime",
+          "version": {
+            "requires": "1.4"
+          }
+        },
+        {
+          "group": "org.wpilib.wpiutil",
+          "module": "wpiutil-java",
+          "version": {
+            "requires": "2027.1-1.0-beta"
+          }
+        },
+        {
+          "group": "org.wpilib.wpimath",
+          "module": "wpimath-java",
+          "version": {
+            "requires": "2027.1-1.0-beta"
+          }
+        },
+        {
+          "group": "org.wpilib.wpiunits",
+          "module": "wpiunits-java",
+          "version": {
+            "requires": "2027.1-1.0-beta"
+          }
+        }
+      ],
+      "files": [
+        {
+          "name": "autopilot-1.7.0-beta-1.jar",
+          "url": "autopilot-1.7.0-beta-1.jar",
+          "size": 7978,
+          "sha512": "562b0ecd5d3859494de64d004e3dbe26cb7757842a4b65c8e3b957cfddbe601c6c3cda777d6a8f60cffa8297c5cd218c9734b34ab0ddfb052e0bca38217b4239",
+          "sha256": "0c0de7dbcb1603ebefba2d04e70be085e2d7e93f88f430b21a63cf238089dd73",
+          "sha1": "fa1d8e4342df53364824868afaa08ce9872e6044",
+          "md5": "42d1194ccff1ecf7f109fd3cb36b510d"
+        }
+      ]
+    },
+    {
+      "name": "sourcesElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "sources",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "autopilot-1.7.0-beta-1-sources.jar",
+          "url": "autopilot-1.7.0-beta-1-sources.jar",
+          "size": 6891,
+          "sha512": "d7bc6dde135a385a8ba814fa5cfacdf1818883db1ce36e36f9d24560650309011ed7fbca08b1ce227c096efe9741c40e529a0d4fb74159c1c2e4bff77c8822e8",
+          "sha256": "4326e230885f4f65cc2c454c315a44912c5f2ccb50fe3e89c2c970b6cb381e7c",
+          "sha1": "b058432333f235cea7806e3000fec14e7df9dabd",
+          "md5": "3900fa51cc6b2163eafe2855f063ef45"
+        }
+      ]
+    },
+    {
+      "name": "javadocElements",
+      "attributes": {
+        "org.gradle.category": "documentation",
+        "org.gradle.dependency.bundling": "external",
+        "org.gradle.docstype": "javadoc",
+        "org.gradle.usage": "java-runtime"
+      },
+      "files": [
+        {
+          "name": "autopilot-1.7.0-beta-1-javadoc.jar",
+          "url": "autopilot-1.7.0-beta-1-javadoc.jar",
+          "size": 4165675,
+          "sha512": "a15808d4695fe8b995825d13cfb643f83985f4ab49491be15eff3ae79c15ac19120ae06571e5a685f351994d248af890f27f623472f23a7b85ec7ccbe6934315",
+          "sha256": "4b687b000394f7b9fe570fb9570db515195522fe599d06afc4999b5b943c20cb",
+          "sha1": "fa535dc572907f62df33cfc34b76ca64c457e528",
+          "md5": "12215f4e6b1c8e971bb0518fdfb77f95"
+        }
+      ]
+    }
+  ]
+}

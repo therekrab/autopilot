@@ -81,7 +81,7 @@ This is a class that stores information about a target. This includes:
   as the flight begins.
 
 The default constructor, ``new APTarget()`` sets the reference pose to
-``Pose2d.kZero``, sets the target velocity to 0, and leaves both entry angle
+``Pose2d.ZERO``, sets the target velocity to 0, and leaves both entry angle
 and rotation radius unset. The other constructor, ``new APTarget(Pose2d
 reference)`` does the same thing except sets the reference pose as supplied.
 
@@ -92,7 +92,7 @@ The docs on ``APTarget`` can be found `here
 -------------
 
 This is the class that actually handles any computations. This has two public
-methods, ``calculate(Pose2d current, ChassisSpeeds robotRelativeSpeeds,
+methods, ``calculate(Pose2d current, ChassisVelocities robotRelativeSpeeds,
 APTarget target)`` and ``atTarget(Pose2d current, APTarget target)``.
 
 The ``calculate(Pose2d current, Translation2d velocity, APTarget target)``
@@ -107,4 +107,3 @@ The ``atTarget(Pose2d current, APTarget target)`` method is a method that
 returns whether the current pose of the robot is within the ``Autopilot``'s
 tolerances. Read more about the ``Autopilot`` class `here
 <https://therekrab.github.io/autopilot/javadoc/com/therekrab/autopilot/Autopilot.html>`_
-

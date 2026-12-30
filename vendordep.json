@@ -2,15 +2,15 @@
   "name": "Autopilot",
   "uuid": "4e922d47-9954-4db5-929f-c708cc62e152",
   "fileName": "Autopilot.json",
-  "version": "1.6.1",
-  "frcYear": "2026",
-  "jsonUrl": "https://therekrab.github.io/autopilot/vendordep.json",
-  "mavenUrls": [ "https://jitpack.io" ],
+  "version": "1.7.0-beta-1",
+  "wpilibVersion": "2027.1-1",
+  "jsonUrl": "https://raw.githubusercontent.com/AZ-First/autopilot/refs/heads/wpilib-2027-beta1/vendordep.json",
+  "mavenUrls": [ "https://raw.githubusercontent.com/AZ-First/autopilot/refs/heads/wpilib-2027-beta1/maven" ],
   "javaDependencies": [
     {
       "groupId": "com.github.therekrab",
       "artifactId": "autopilot",
-      "version": "1.6.1"
+      "version": "1.7.0-beta-1"
     }
   ],
   "cppDependencies": [],
